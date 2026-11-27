@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="not-found"><h1>Oops, nyasar?</h1><p>Halaman yang kamu cari belum tersedia.</p><Link className="btn-primary" href="/">Kembali ke beranda</Link></main>}
