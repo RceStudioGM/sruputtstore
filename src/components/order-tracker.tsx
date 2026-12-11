@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -248,6 +250,12 @@ export function OrderTracker() {
           )}
         </section>
       )}
+
+      <div className="tracker-navigation">
+        <Link href="/" className="btn-secondary">
+          Kembali ke beranda
+        </Link>
+      </div>
     </div>
   );
 }
