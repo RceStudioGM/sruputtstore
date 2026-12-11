@@ -638,3 +638,90 @@ em{font-family:'Playfair Display',serif;font-weight:600}
   }
 }
 
+
+
+/* SRUPUTT MOBILE BOTTOM NAV PATCH */
+@media (max-width: 600px) {
+  body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  .site-header {
+    height: var(--header-h);
+  }
+
+  .site-header-inner {
+    justify-content: space-between;
+  }
+
+  .site-header .tabs {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(70px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 3px;
+    background: rgba(255, 255, 255, .97);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, .09);
+    backdrop-filter: blur(14px);
+  }
+
+  .site-header .tab {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 5px 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 12px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .site-header .tab svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+
+  .site-header .tab-badge {
+    top: 0;
+    right: calc(50% - 21px);
+  }
+
+  .shop-main {
+    padding-bottom: 28px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-card {
+    min-width: 0;
+  }
+
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cart-row {
+    min-width: 0;
+  }
+
+  .site-footer {
+    padding-bottom: 20px;
+  }
+}
