@@ -814,3 +814,63 @@ em{font-family:'Playfair Display',serif;font-weight:600}
 .cart-remove{border:0;background:transparent;color:#a56a51;font-size:10px;font-weight:700}
 .cart-clear{margin-top:10px;border:0;background:transparent;color:#a56a51;font-size:11px;font-weight:700}
 .cart-note{font-size:11px;line-height:1.6;color:var(--muted)}
+
+/* ===== SRUPUTT: SAMAKAN QUANTITY STEPPER ===== */
+
+/* Terapkan desain katalog ke keranjang */
+.cart-actions .stepper {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 180px;
+  min-height: 48px;
+  padding: 5px;
+  border: 1px solid #ead9c3;
+  border-radius: 14px;
+  background: #f8efe3;
+}
+
+.cart-actions .stepper button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 11px;
+  background: #fffdf8;
+  color: var(--coffee);
+  box-shadow: 0 2px 5px rgba(60,35,20,.08);
+  transition: .2s ease;
+}
+
+.cart-actions .stepper button:hover {
+  background: var(--coffee);
+  color: white;
+  transform: scale(1.04);
+}
+
+.cart-actions .stepper button:active {
+  transform: scale(.94);
+}
+
+.cart-actions .stepper .stepper-qty {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--coffee);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-actions .stepper button:focus-visible {
+  outline: 3px solid rgba(217,154,72,.45);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .cart-actions .stepper {
+    min-height: 46px;
+  }
+}
