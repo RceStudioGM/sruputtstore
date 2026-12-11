@@ -66,7 +66,10 @@ export function PromoSlider({ slides }: { slides: PromoSlide[] }) {
       >
         {slides.map((slide, i) => (
           <article
-            className="promo-slide"
+            className={`promo-slide${slide.image_url ? " promo-slide-image" : ""}`}
+            style={slide.image_url ? {
+              backgroundImage: `linear-gradient(90deg, rgba(74,43,32,.94), rgba(74,43,32,.58) 58%, rgba(74,43,32,.12)), url("${slide.image_url}")`
+            } : undefined}
             key={slide.id}
             aria-roledescription="slide"
             aria-label={`${i + 1} dari ${slides.length}`}
@@ -82,7 +85,7 @@ export function PromoSlider({ slides }: { slides: PromoSlide[] }) {
                 {slide.cta} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <PromoArt />
+            {!slide.image_url && <PromoArt />}
           </article>
         ))}
       </div>

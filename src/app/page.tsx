@@ -4,17 +4,18 @@ import { ProductCard } from "@/components/product-card";
 import { PromoSlider } from "@/components/promo-slider";
 import { ShopShell } from "@/components/shop-shell";
 import { loadEvents, loadProducts } from "@/lib/catalog";
+import { loadBanners } from "@/lib/banners";
 import { formatEventDate } from "@/lib/format";
 import { HOW_STEPS, PROMO_SLIDES, RECOMMENDED_COUNT, recommendedTag, type PromoSlide } from "@/lib/home-content";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const [{ events }, { products, error }] = await Promise.all([loadEvents(), loadProducts()]);
+  const [{ events }, { products, error }, banners] = await Promise.all([loadEvents(), loadProducts(), loadBanners()]);
 
   // Slide promo: promo statis (lib/home-content.ts) + event pre-order yang sudah dipublikasikan.
   const slides: PromoSlide[] = [
-    ...PROMO_SLIDES,
+    ...(banners.length ? banners : PROMO_SLIDES),
     ...events.map((ev) => ({
       id: `event-${ev.id}`,
       badge: "PRE-ORDER",

@@ -638,96 +638,8 @@ em{font-family:'Playfair Display',serif;font-weight:600}
   }
 }
 
+/* ===== SRUPUTT FINAL MOBILE NAVIGATION ===== */
 
-
-/* SRUPUTT MOBILE BOTTOM NAV PATCH */
-@media (max-width: 600px) {
-  body {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
-  }
-
-  .site-header {
-    height: var(--header-h);
-  }
-
-  .site-header-inner {
-    justify-content: space-between;
-  }
-
-  .site-header .tabs {
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(70px + env(safe-area-inset-bottom));
-    box-sizing: border-box;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 3px;
-    background: rgba(255, 255, 255, .97);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, .09);
-    backdrop-filter: blur(14px);
-  }
-
-  .site-header .tab {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-    min-height: 48px;
-    padding: 5px 2px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    border-radius: 12px;
-    font-size: 9px;
-    white-space: nowrap;
-  }
-
-  .site-header .tab svg {
-    display: block;
-    width: 19px;
-    height: 19px;
-  }
-
-  .site-header .tab-badge {
-    top: 0;
-    right: calc(50% - 21px);
-  }
-
-  .shop-main {
-    padding-bottom: 28px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .product-card {
-    min-width: 0;
-  }
-
-  .cart-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cart-row {
-    min-width: 0;
-  }
-
-  .site-footer {
-    padding-bottom: 20px;
-  }
-}
-
-
-/* ===== FINAL MOBILE NAV FIX ===== */
 .cart-shortcut {
   position: fixed;
   right: 20px;
@@ -758,11 +670,25 @@ em{font-family:'Playfair Display',serif;font-weight:600}
   font-size: 12px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   body {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
   }
 
+  /* Lepaskan header dari posisi sticky atas */
+  header.site-header {
+    position: static !important;
+    top: auto !important;
+    height: var(--header-h) !important;
+    z-index: auto !important;
+  }
+
+  .site-header-inner {
+    height: var(--header-h) !important;
+    position: relative !important;
+  }
+
+  /* Navigasi utama benar-benar menempel di bawah layar */
   header.site-header .tabs {
     position: fixed !important;
     top: auto !important;
@@ -770,22 +696,22 @@ em{font-family:'Playfair Display',serif;font-weight:600}
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
-    height: calc(68px + env(safe-area-inset-bottom)) !important;
-    box-sizing: border-box !important;
+    height: calc(72px + env(safe-area-inset-bottom)) !important;
     margin: 0 !important;
-    padding: 6px 7px calc(6px + env(safe-area-inset-bottom)) !important;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important;
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-around !important;
-    gap: 2px !important;
+    gap: 3px !important;
     background: rgba(255,255,255,.98) !important;
     border: 0 !important;
     border-top: 1px solid var(--line) !important;
     border-radius: 17px 17px 0 0 !important;
     box-shadow: 0 -6px 24px rgba(0,0,0,.09) !important;
-    z-index: 10000 !important;
     backdrop-filter: blur(14px);
+    transform: none !important;
+    z-index: 10000 !important;
   }
 
   header.site-header .tabs .tab {
@@ -797,8 +723,8 @@ em{font-family:'Playfair Display',serif;font-weight:600}
     padding: 4px 1px !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
     align-items: center !important;
+    justify-content: center !important;
     gap: 4px !important;
     font-size: 9px !important;
     line-height: 1.1 !important;
@@ -819,149 +745,32 @@ em{font-family:'Playfair Display',serif;font-weight:600}
 
   .cart-shortcut {
     right: 15px !important;
-    bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
     width: 54px !important;
     height: 54px !important;
     min-width: 54px !important;
     padding: 0 !important;
     border-radius: 50% !important;
     gap: 0 !important;
-    z-index: 9999 !important;
   }
 
   .cart-shortcut-label {
     display: none !important;
   }
 
-  .cart-shortcut-count {
-    position: absolute !important;
-    top: -4px !important;
-    right: -4px !important;
-    min-width: 19px !important;
-    height: 19px !important;
-    font-size: 10px !important;
-    border: 2px solid white !important;
+  .shop-main {
+    padding-bottom: 28px;
   }
 }
 
-/* ===== SRUPUTT MOBILE NAVBAR: BOTTOM POSITION ===== */
-@media (max-width: 768px) {
-  body {
-    padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
-  }
-
-  header.site-header .tabs {
-    position: fixed !important;
-    top: auto !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: calc(72px + env(safe-area-inset-bottom)) !important;
-    margin: 0 !important;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-around !important;
-    align-items: center !important;
-    gap: 3px !important;
-    background: rgba(255, 255, 255, .98) !important;
-    border: 0 !important;
-    border-top: 1px solid var(--line) !important;
-    border-radius: 17px 17px 0 0 !important;
-    box-shadow: 0 -6px 24px rgba(0,0,0,.09) !important;
-    backdrop-filter: blur(14px);
-    z-index: 10000 !important;
-  }
-
-  header.site-header .tabs .tab {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    min-height: 48px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 4px !important;
-    padding: 4px 1px !important;
-    font-size: 9px !important;
-    white-space: nowrap !important;
-  }
-
-  header.site-header .tabs .tab svg {
-    display: block !important;
-    width: 19px !important;
-    height: 19px !important;
-  }
-
-  header.site-header .tabs .tab-badge {
-    position: absolute !important;
-    top: 1px !important;
-    right: calc(50% - 20px) !important;
-  }
-
-  .cart-shortcut {
-    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
-  }
+/* Dynamic banners from Project B */
+.promo-slide-image {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-/* ===== SRUPUTT MOBILE NAVBAR: BOTTOM POSITION ===== */
-@media (max-width: 768px) {
-  body {
-    padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
-  }
-
-  header.site-header .tabs {
-    position: fixed !important;
-    top: auto !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: calc(72px + env(safe-area-inset-bottom)) !important;
-    margin: 0 !important;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-around !important;
-    align-items: center !important;
-    gap: 3px !important;
-    background: rgba(255, 255, 255, .98) !important;
-    border: 0 !important;
-    border-top: 1px solid var(--line) !important;
-    border-radius: 17px 17px 0 0 !important;
-    box-shadow: 0 -6px 24px rgba(0,0,0,.09) !important;
-    backdrop-filter: blur(14px);
-    z-index: 10000 !important;
-  }
-
-  header.site-header .tabs .tab {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    min-height: 48px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 4px !important;
-    padding: 4px 1px !important;
-    font-size: 9px !important;
-    white-space: nowrap !important;
-  }
-
-  header.site-header .tabs .tab svg {
-    display: block !important;
-    width: 19px !important;
-    height: 19px !important;
-  }
-
-  header.site-header .tabs .tab-badge {
-    position: absolute !important;
-    top: 1px !important;
-    right: calc(50% - 20px) !important;
-  }
-
-  .cart-shortcut {
-    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
-  }
+.promo-slide-image .promo-copy {
+  text-shadow: 0 2px 12px rgba(0,0,0,.2);
 }
+

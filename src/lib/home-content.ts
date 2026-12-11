@@ -9,6 +9,7 @@ export type PromoSlide = {
   text: string;
   cta: string;
   href: string;
+  image_url?: string | null;
 };
 
 export const PROMO_SLIDES: PromoSlide[] = [
