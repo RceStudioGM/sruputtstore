@@ -26,3 +26,43 @@ Tidak ada migration yang dijalankan oleh scaffold ini.
 - Checkout tamu, Cash on Pickup; tidak menggunakan Midtrans.
 - Payment: UNPAID / PAID. Order: PENDING / COMPLETED / CANCELLED.
 - Admin/cashier dan production mengikuti role aktual di enum database.
+
+## Latest Project Documentation
+
+### Overview
+SRUPUTT Store is the customer-facing ordering website.
+
+### Main Features
+- Product catalog and product detail.
+- Shopping cart and quantity controls.
+- Customer checkout with offline payment.
+- Customer name and automatically generated order code.
+- Order submission for cashier processing.
+- Product promotions and discount display integration.
+- Promotional banners and product highlights.
+- Events and other store information.
+
+### Architecture
+- Framework: Next.js
+- Language: TypeScript
+- Database and backend: Supabase
+- Deployment: Vercel
+- Repository: https://github.com/RceStudioGM/sruputtstore
+
+### Promotion Integration
+The customer website is designed to consume promotion data managed through Project B.
+
+Planned customer-facing promotion behavior:
+- Display promotion badges on applicable product cards.
+- Support percentage and fixed discounts.
+- Support Buy X Get Y promotions.
+- Apply eligible promotions during cart and checkout calculations.
+
+End-to-end promotion integration must be tested before considering all promotion features production-ready.
+
+### Order Flow
+1. Customer selects products.
+2. Customer enters their name.
+3. System generates an additional random order code when the order is submitted.
+4. Order information is sent to the cashier system.
+5. Cashier handles offline payment and order processing.
