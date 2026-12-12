@@ -6,16 +6,17 @@ import { ShopShell } from "@/components/shop-shell";
 import { loadEvents, loadProducts } from "@/lib/catalog";
 import { loadBanners } from "@/lib/banners";
 import { formatEventDate } from "@/lib/format";
-import { HOW_STEPS, PROMO_SLIDES, RECOMMENDED_COUNT, recommendedTag, type PromoSlide } from "@/lib/home-content";
+import { HOW_STEPS, RECOMMENDED_COUNT, recommendedTag, type PromoSlide } from "@/lib/home-content";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const [{ events }, { products, error }, banners] = await Promise.all([loadEvents(), loadProducts(), loadBanners()]);
 
-  // Slide promo: promo statis (lib/home-content.ts) + event pre-order yang sudah dipublikasikan.
+  // Banner hanya berasal dari Dashboard Admin.
+  // Event tetap ditampilkan jika tersedia dan dikelola melalui data event.
   const slides: PromoSlide[] = [
-    ...(banners.length ? banners : PROMO_SLIDES),
+    ...banners,
     ...events.map((ev) => ({
       id: `event-${ev.id}`,
       badge: "PRE-ORDER",
@@ -30,9 +31,11 @@ export default async function Home() {
 
   return (
     <ShopShell>
-      <section className="promo rise" aria-label="Promo">
-        <PromoSlider slides={slides} />
-      </section>
+      {slides.length > 0 && (
+        <section className="promo rise" aria-label="Promo">
+          <PromoSlider slides={slides} />
+        </section>
+      )}
 
       <section aria-labelledby="rekomendasi">
         <div className="sec-head reveal">
