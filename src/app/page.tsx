@@ -3,37 +3,25 @@ import { ArrowUpRight } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { PromoSlider } from "@/components/promo-slider";
 import { ShopShell } from "@/components/shop-shell";
-import { loadEvents, loadProducts } from "@/lib/catalog";
+import { loadProducts } from "@/lib/catalog";
 import { loadBanners } from "@/lib/banners";
-import { formatEventDate } from "@/lib/format";
-import { HOW_STEPS, RECOMMENDED_COUNT, recommendedTag, type PromoSlide } from "@/lib/home-content";
+import { HOW_STEPS, RECOMMENDED_COUNT, recommendedTag } from "@/lib/home-content";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [{ events }, { products, error }, banners] = await Promise.all([loadEvents(), loadProducts(), loadBanners()]);
-
-  // Banner hanya berasal dari Dashboard Admin.
-  // Event tetap ditampilkan jika tersedia dan dikelola melalui data event.
-  const slides: PromoSlide[] = [
-    ...banners,
-    ...events.map((ev) => ({
-      id: `event-${ev.id}`,
-      badge: "PRE-ORDER",
-      title: ev.name,
-      text: `${ev.description || "Pre-order minuman SRUPUTT"} · ${formatEventDate(ev.event_date)}`,
-      cta: "Lihat menu",
-      href: "/produk",
-    })),
-  ];
+  const [{ products, error }, banners] = await Promise.all([
+    loadProducts(),
+    loadBanners(),
+  ]);
 
   const recommended = products.slice(0, RECOMMENDED_COUNT);
 
   return (
     <ShopShell>
-      {slides.length > 0 && (
+      {banners.length > 0 && (
         <section className="promo rise" aria-label="Promo">
-          <PromoSlider slides={slides} />
+          <PromoSlider slides={banners} />
         </section>
       )}
 
