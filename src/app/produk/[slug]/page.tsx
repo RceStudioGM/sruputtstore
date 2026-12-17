@@ -4,6 +4,7 @@ import { ShopShell } from "@/components/shop-shell";
 import { loadProducts } from "@/lib/catalog";
 import { formatRupiah } from "@/lib/format";
 import { productSlug } from "@/lib/product-url";
+import ProductDetailActions from "@/components/product-detail-actions";
 
 export const revalidate = 60;
 
@@ -76,13 +77,10 @@ export default async function ProductDetailPage({ params }: Props) {
             <strong className="product-detail-price">
               {formatRupiah(product.price)}
             </strong>
-            <p className="product-detail-note">
-              Tertarik dengan menu ini? Tambahkan ke keranjang melalui halaman
-              semua produk.
-            </p>
-            <Link href="/produk" className="btn-primary">
-              Lihat menu dan pesan
-            </Link>
+            <div className="product-detail-note">
+              Pilih menu favoritmu dan langsung masukkan ke keranjang.
+            </div>
+            <ProductDetailActions product={product} />
           </div>
         </div>
       </section>
