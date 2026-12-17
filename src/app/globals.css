@@ -940,3 +940,90 @@ em{font-family:'Playfair Display',serif;font-weight:600}
     font-size: 9px;
   }
 }
+
+/* ===== SRUPUTT PRODUCT DETAIL PAGE ===== */
+.product-detail-page {
+  padding: 24px 0 55px;
+}
+
+.product-detail-back {
+  display: inline-flex;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.product-detail-photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: #f5eadb;
+}
+
+.product-detail-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-detail-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.1;
+  margin: 12px 0;
+}
+
+.product-detail-content > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.product-detail-price {
+  display: block;
+  margin: 18px 0;
+  color: var(--coffee);
+  font-size: 25px;
+}
+
+.product-detail-note {
+  margin-top: 18px;
+}
+
+.product-detail-link {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: var(--coffee-soft);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.product-detail-content .btn-primary {
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .product-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .product-detail-photo {
+    max-height: 360px;
+  }
+
+  .product-detail-content h1 {
+    font-size: 34px;
+  }
+}

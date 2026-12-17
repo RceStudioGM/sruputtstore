@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
+
 import { Minus, Plus } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { formatRupiah } from "@/lib/format";
+import { productSlug } from "@/lib/product-url";
 import type { ProductRow } from "@/lib/types";
 
 type Props = {
@@ -35,8 +38,18 @@ export function ProductCard({ product, tag, index = 0 }: Props) {
         {tag && <span className="product-tag">{tag}</span>}
       </div>
       <div className="product-info">
-        <h3>{product.name}</h3>
+        <h3>
+          <Link href={`/produk/${productSlug(product.name)}`}>
+            {product.name}
+          </Link>
+        </h3>
         <p>{product.description || "Racikan segar dari SRUPUTT."}</p>
+        <Link
+          className="product-detail-link"
+          href={`/produk/${productSlug(product.name)}`}
+        >
+          Lihat detail produk →
+        </Link>
         <div className="product-buy">
           <strong>{formatRupiah(product.price)}</strong>
           {qty === 0 ? (
