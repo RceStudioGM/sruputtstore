@@ -61,13 +61,12 @@ export function CartView({
   events,
   eventLoadError,
 }: Props) {
-  const { lines, ready, add, setQuantity, remove, clear } = useCart();
+  const { lines, ready, setQuantity, remove, clear } = useCart();
   const byId = useMemo(
     () => new Map(products.map((product) => [product.id, product])),
     [products],
   );
 
-  const [bundleProduct, setBundleProduct] = useState<ProductRow | null>(null);
   const [eventId, setEventId] = useState(events[0]?.id ?? "");
   const [slots, setSlots] = useState<PickupSlot[]>([]);
   const [slotId, setSlotId] = useState("");
@@ -84,22 +83,6 @@ export function CartView({
   const [quotePreviewError, setQuotePreviewError] = useState("");
 
 
-  useEffect(() => {
-    let cancelled = false;
-    async function loadBundleProduct() {
-      const supabase = createClient();
-      const { data } = await supabase
-        .from("products")
-        .select("id,name,description,price,image_url,is_active")
-        .eq("name", "Brownies")
-        .eq("is_active", true)
-        .maybeSingle();
-
-      if (!cancelled && data) setBundleProduct(data as ProductRow);
-    }
-    void loadBundleProduct();
-    return () => { cancelled = true; };
-  }, []);
 
   useEffect(() => {
     if (!eventId) {
@@ -280,16 +263,6 @@ export function CartView({
     product: byId.get(line.product_id),
   }));
   const items = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const mochaProduct = products.find(
-    (p) => p.name.trim().toLowerCase() === "mochachino"
-  );
-  const mochaQty = mochaProduct
-    ? lines.find((line) => line.product_id === mochaProduct.id)?.quantity ?? 0
-    : 0;
-  const browniesQty = bundleProduct
-    ? lines.find((line) => line.product_id === bundleProduct.id)?.quantity ?? 0
-    : 0;
-  const bundleQty = Math.min(mochaQty, browniesQty);
   const subtotal = rows.reduce(
     (sum, row) =>
       sum + (row.product ? row.product.price * row.line.quantity : 0),
@@ -383,30 +356,6 @@ export function CartView({
   return (
     <div className="cart-layout">
       <div>
-        {mochaQty > 0 && bundleProduct && (
-          <section className="bundle-offer" aria-label="Paket Mochachino dan Brownies">
-            <div className="bundle-offer-copy">
-              <strong>☕ Lengkapi paket Mochachino!</strong>
-              <p>
-                Tambah Brownies cuma <b>Rp4.000</b>.
-                Total 1 Mochachino + 1 Brownies hanya Rp19.000.
-              </p>
-              <small>Hemat Rp15.000 dari harga normal Rp34.000.</small>
-              {bundleQty > 0 && (
-                <small>{bundleQty} paket sudah masuk keranjang.</small>
-              )}
-            </div>
-            {browniesQty < mochaQty && (
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => add(bundleProduct.id)}
-              >
-                + Tambah Brownies +Rp4.000
-              </button>
-            )}
-          </section>
-        )}
         <ul className="cart-list">
           {rows.map(({ line, product }) => (
             <li className="cart-row" key={line.product_id}>

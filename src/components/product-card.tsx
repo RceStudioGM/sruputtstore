@@ -17,6 +17,7 @@ type Props = {
 export function ProductCard({ product, tag, index = 0 }: Props) {
   const { quantityOf, add, setQuantity } = useCart();
   const qty = quantityOf(product.id);
+  const isBundle = product.name.toLowerCase().startsWith("paket ");
 
   return (
     <article
@@ -35,7 +36,7 @@ export function ProductCard({ product, tag, index = 0 }: Props) {
             </span>
           </div>
         )}
-        {tag && <span className="product-tag">{tag}</span>}
+        {(tag || isBundle) && <span className="product-tag">{tag || "PAKET SPESIAL"}</span>}
       </div>
       <div className="product-info">
         <h3>

@@ -69,7 +69,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
 
           <div className="product-detail-content">
-            <span className="eyebrow">MENU SRUPUTT</span>
+            <span className="eyebrow">{product.name.toLowerCase().startsWith("paket ") ? "PAKET SPESIAL" : "MENU SRUPUTT"}</span>
             <h1>{product.name}</h1>
             <p>
               {product.description || "Racikan minuman pilihan dari SRUPUTT."}
