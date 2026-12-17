@@ -1,9 +1,14 @@
-// Logo SRUPUTT.
-// Untuk mengganti logo, ubah isi komponen ini dengan gambar dari folder public.
+import Image from "next/image";
+
 export function Logo() {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      S
-    </span>
+    <Image
+      src="/icon.png"
+      alt="SRUPUTT"
+      width={42}
+      height={42}
+      priority
+      className="brand-mark"
+    />
   );
 }
