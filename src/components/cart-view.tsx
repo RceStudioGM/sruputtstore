@@ -78,6 +78,10 @@ export function CartView({
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
   const [receipt, setReceipt] = useState<OrderReceipt | null>(null);
+  const [quotePreview, setQuotePreview] = useState<PromoQuote | null>(null);
+  const [quoteLoading, setQuoteLoading] = useState(false);
+  const [quotePreviewError, setQuotePreviewError] = useState("");
+
 
   useEffect(() => {
     if (!eventId) {
@@ -132,6 +136,60 @@ export function CartView({
       cancelled = true;
     };
   }, [eventId]);
+
+  useEffect(() => {
+    if (!eventId || !lines.length) {
+      setQuotePreview(null);
+      setQuotePreviewError("");
+      setQuoteLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      setQuoteLoading(true);
+      setQuotePreviewError("");
+
+      try {
+        const supabase = createClient();
+        const normalizedItems = lines.map((line) => ({
+          product_id: line.product_id,
+          quantity: line.quantity,
+        }));
+
+        const { data, error } = await supabase.rpc("quote_order", {
+          p_event_id: eventId,
+          p_items: normalizedItems,
+          p_promo_code: promoCode.trim() || null,
+          p_customer_phone: customerPhone.trim() || null,
+        });
+
+        if (error) throw error;
+
+        if (!cancelled) {
+          const quote = data as PromoQuote;
+          setQuotePreview(quote);
+          if (quote.promo_error) {
+            setQuotePreviewError(
+              "Promo belum dapat digunakan: " + quote.promo_error
+            );
+          }
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setQuotePreview(null);
+          setQuotePreviewError(errorMessage(error));
+        }
+      } finally {
+        if (!cancelled) setQuoteLoading(false);
+      }
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [eventId, lines, promoCode, customerPhone]);
 
   if (!ready) {
     return <div className="cart-loading">Memuat keranjang…</div>;
@@ -503,13 +561,41 @@ export function CartView({
             <dd>{items}</dd>
           </div>
           <div>
-            <dt>Subtotal sementara</dt>
-            <dd>{formatRupiah(subtotal)}</dd>
+            <dt>Subtotal produk</dt>
+            <dd>{formatRupiah(quotePreview?.subtotal ?? subtotal)}</dd>
+          </div>
+          {(quotePreview?.discount_total ?? 0) > 0 && (
+            <div className="cart-discount-row">
+              <dt>
+                Diskon promo
+                {quotePreview?.promotion?.name
+                  ? ` · ${quotePreview.promotion.name}`
+                  : ""}
+              </dt>
+              <dd>-{formatRupiah(quotePreview?.discount_total ?? 0)}</dd>
+            </div>
+          )}
+          <div className="cart-summary-total">
+            <dt>Total pembayaran</dt>
+            <dd>{formatRupiah(quotePreview?.total_amount ?? subtotal)}</dd>
           </div>
         </dl>
+        {quoteLoading && (
+          <p className="cart-note">Menghitung promo dan total…</p>
+        )}
+        {quotePreviewError && (
+          <p className="checkout-error" role="status">
+            {quotePreviewError}
+          </p>
+        )}
+        {!quoteLoading && !quotePreviewError &&
+          quotePreview?.promotion?.name && (
+            <p className="cart-note">
+              Promo diterapkan: {quotePreview.promotion.name}
+            </p>
+          )}
         <p className="cart-note">
-          Total final, diskon, dan ketersediaan produk dikonfirmasi oleh
-          database saat checkout.
+          Total dihitung dari database. Tidak ada biaya tambahan yang ditambahkan di luar rincian ini.
         </p>
         <button
           type="button"

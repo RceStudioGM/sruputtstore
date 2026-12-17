@@ -42,9 +42,10 @@ export async function loadEvents(): Promise<{
     const { data, error } = await supabase
       .from("events")
       .select(
-        "id,name,slug,description,event_date,is_published,order_opens_at,order_closes_at",
+        "id,name,slug,description,event_date,is_published,order_opens_at,order_closes_at,pickup_slots!inner(id)",
       )
       .eq("is_published", true)
+      .eq("pickup_slots.is_active", true)
       .gte("event_date", today)
       .order("event_date")
       .limit(6);
