@@ -61,10 +61,20 @@ export function CartView({
   events,
   eventLoadError,
 }: Props) {
-  const { lines, ready, setQuantity, remove, clear } = useCart();
+  const { lines, ready, setQuantity, remove, clear, setExtraShotQty } = useCart();
   const byId = useMemo(
     () => new Map(products.map((product) => [product.id, product])),
     [products],
+  );
+  const normalizedItems = useMemo(
+    () => lines.map((line) => ({
+      product_id: line.product_id,
+      quantity: line.quantity,
+      extra_shot_qty: byId.get(line.product_id)?.extra_shot_enabled
+        ? Math.max(0, Math.min(10, line.extra_shot_qty ?? 0))
+        : 0,
+    })),
+    [lines, byId],
   );
 
   const [eventId, setEventId] = useState(events[0]?.id ?? "");
@@ -153,11 +163,6 @@ export function CartView({
 
       try {
         const supabase = createClient();
-        const normalizedItems = lines.map((line) => ({
-          product_id: line.product_id,
-          quantity: line.quantity,
-        }));
-
         const { data, error } = await supabase.rpc("quote_order", {
           p_event_id: eventId,
           p_items: normalizedItems,
@@ -190,7 +195,7 @@ export function CartView({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [eventId, lines, promoCode, customerPhone]);
+  }, [eventId, normalizedItems, promoCode, customerPhone]);
 
   if (!ready) {
     return <div className="cart-loading">Memuat keranjang…</div>;
@@ -265,7 +270,12 @@ export function CartView({
   const items = lines.reduce((sum, line) => sum + line.quantity, 0);
   const subtotal = rows.reduce(
     (sum, row) =>
-      sum + (row.product ? row.product.price * row.line.quantity : 0),
+      sum + (row.product
+        ? (row.product.price +
+            (row.product.extra_shot_enabled
+              ? (row.line.extra_shot_qty ?? 0) * 5000
+              : 0)) * row.line.quantity
+        : 0),
     0,
   );
   const hasUnavailableProduct = rows.some((row) => !row.product);
@@ -286,11 +296,6 @@ export function CartView({
       );
       return;
     }
-
-    const normalizedItems = lines.map((line) => ({
-      product_id: line.product_id,
-      quantity: line.quantity,
-    }));
 
     setSubmitting(true);
 
@@ -377,9 +382,29 @@ export function CartView({
                   {product ? product.name : "Produk tidak tersedia lagi"}
                 </h3>
                 {product && (
-                  <p className="cart-price">
-                    {formatRupiah(product.price)}
-                  </p>
+                  <>
+                    <p className="cart-price">
+                      {formatRupiah(product.price)}
+                    </p>
+                    {product.extra_shot_enabled && !product.name.toLowerCase().startsWith("paket ") && (
+                      <div className="extra-shot-control extra-shot-cart">
+                        <div>
+                          <strong>Extra Shot</strong>
+                          <small>+Rp5.000 per shot / cup</small>
+                        </div>
+                        <div className="extra-shot-stepper" role="group" aria-label="Jumlah extra shot">
+                          <button type="button" disabled={(line.extra_shot_qty ?? 0) <= 0} onClick={() => setExtraShotQty(line.product_id, (line.extra_shot_qty ?? 0) - 1)} aria-label="Kurangi extra shot">−</button>
+                          <span>{line.extra_shot_qty ?? 0}</span>
+                          <button type="button" disabled={(line.extra_shot_qty ?? 0) >= 10} onClick={() => setExtraShotQty(line.product_id, (line.extra_shot_qty ?? 0) + 1)} aria-label="Tambah extra shot">+</button>
+                        </div>
+                      </div>
+                    )}
+                    {(line.extra_shot_qty ?? 0) > 0 && product.extra_shot_enabled && (
+                      <p className="cart-note">
+                        {line.extra_shot_qty} extra shot per cup · tambahan {formatRupiah((line.extra_shot_qty ?? 0) * 5000 * line.quantity)}
+                      </p>
+                    )}
+                  </>
                 )}
               </div>
 

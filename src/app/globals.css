@@ -1181,3 +1181,67 @@ em{font-family:'Playfair Display',serif;font-weight:600}
   .bundle-offer { align-items:stretch; }
   .bundle-offer button { width:100%; }
 }
+
+
+/* ===== EXTRA SHOT SRUPUTT ===== */
+.extra-shot-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 11px;
+  border: 1px solid #ead9c3;
+  border-radius: 12px;
+  background: #fff8ed;
+}
+.extra-shot-control > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+.extra-shot-control strong {
+  color: var(--coffee);
+  font-size: 11px;
+}
+.extra-shot-control small {
+  color: var(--muted);
+  font-size: 9px;
+}
+.extra-shot-stepper {
+  display: inline-grid;
+  grid-template-columns: 29px 25px 29px;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.extra-shot-stepper button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: var(--coffee);
+  font-weight: 800;
+}
+.extra-shot-stepper button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.extra-shot-stepper span {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--coffee);
+}
+.extra-shot-detail {
+  width: 100%;
+  margin-top: 15px;
+}
+.extra-shot-cart {
+  max-width: 300px;
+  justify-content: flex-start;
+}
+@media(max-width:600px) {
+  .extra-shot-control { padding: 9px; }
+  .extra-shot-cart { max-width: 100%; }
+}

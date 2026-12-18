@@ -22,6 +22,8 @@ type CartContextValue = {
   quantityOf: (productId: string) => number;
   add: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
+  extraShotQtyOf: (productId: string) => number;
+  setExtraShotQty: (productId: string, quantity: number) => void;
   remove: (productId: string) => void;
   clear: () => void;
 };
@@ -47,6 +49,9 @@ function readStorage(): CartLine[] {
       .map((l) => ({
         product_id: l.product_id,
         quantity: Math.min(l.quantity, MAX_QTY),
+        extra_shot_qty: Number.isInteger(l.extra_shot_qty)
+          ? Math.max(0, Math.min(10, l.extra_shot_qty ?? 0))
+          : 0,
       }));
   } catch {
     return [];
@@ -95,25 +100,46 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         ? prev.map((l) =>
             l.product_id === productId ? { ...l, quantity: next } : l,
           )
-        : [...prev, { product_id: productId, quantity: next }];
+        : [...prev, { product_id: productId, quantity: next, extra_shot_qty: 0 }];
+    });
+  }, []);
+
+  const setExtraShotQty = useCallback((productId: string, quantity: number) => {
+    const next = Math.max(0, Math.min(10, Math.floor(quantity)));
+    setLines((prev) => {
+      const exists = prev.some((line) => line.product_id === productId);
+      if (!exists) {
+        return next > 0
+          ? [...prev, { product_id: productId, quantity: 1, extra_shot_qty: next }]
+          : prev;
+      }
+      return prev.map((line) =>
+        line.product_id === productId
+          ? { ...line, extra_shot_qty: next }
+          : line,
+      );
     });
   }, []);
 
   const value = useMemo<CartContextValue>(() => {
     const quantityOf = (id: string) =>
       lines.find((l) => l.product_id === id)?.quantity ?? 0;
+    const extraShotQtyOf = (id: string) =>
+      lines.find((l) => l.product_id === id)?.extra_shot_qty ?? 0;
 
     return {
       lines,
       count: lines.reduce((sum, l) => sum + l.quantity, 0),
       ready,
       quantityOf,
+      extraShotQtyOf,
       add: (id) => setQuantity(id, quantityOf(id) + 1),
       setQuantity,
+      setExtraShotQty,
       remove: (id) => setQuantity(id, 0),
       clear: () => setLines([]),
     };
-  }, [lines, ready, setQuantity]);
+  }, [lines, ready, setQuantity, setExtraShotQty]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

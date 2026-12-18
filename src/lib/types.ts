@@ -16,6 +16,7 @@ export type ProductRow = {
   price: number;
   image_url: string | null;
   is_active: boolean;
+  extra_shot_enabled: boolean;
 };
 
 export type PickupSlot = {
@@ -32,6 +33,7 @@ export type PickupSlot = {
 export type CartLine = {
   product_id: string;
   quantity: number;
+  extra_shot_qty?: number;
 };
 
 export type PromoQuote = {

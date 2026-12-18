@@ -13,7 +13,7 @@ export async function loadProducts(): Promise<{
 
     const { data, error } = await supabase
       .from("products")
-      .select("id,name,description,price,image_url,is_active")
+      .select("id,name,description,price,image_url,is_active,extra_shot_enabled")
       .eq("is_active", true)
       .eq("is_bundle_only", false)
       .order("name");

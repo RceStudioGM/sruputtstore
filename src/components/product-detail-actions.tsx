@@ -10,8 +10,9 @@ export default function ProductDetailActions({
 }: {
   product: ProductRow;
 }) {
-  const { quantityOf, add, setQuantity } = useCart();
+  const { quantityOf, add, setQuantity, extraShotQtyOf, setExtraShotQty } = useCart();
   const qty = quantityOf(product.id);
+  const shotQty = extraShotQtyOf(product.id);
 
   return (
     <div className="product-detail-actions">
@@ -45,6 +46,20 @@ export default function ProductDetailActions({
           >
             <Plus size={17} />
           </button>
+        </div>
+      )}
+
+      {product.extra_shot_enabled && !product.name.toLowerCase().startsWith("paket ") && (
+        <div className="extra-shot-control extra-shot-detail">
+          <div>
+            <strong>Tambah Extra Shot</strong>
+            <small>Rp5.000 untuk setiap shot per cup</small>
+          </div>
+          <div className="extra-shot-stepper" role="group" aria-label="Jumlah extra shot">
+            <button type="button" disabled={shotQty <= 0} onClick={() => setExtraShotQty(product.id, shotQty - 1)} aria-label="Kurangi extra shot">−</button>
+            <span>{shotQty}</span>
+            <button type="button" disabled={shotQty >= 10} onClick={() => setExtraShotQty(product.id, shotQty + 1)} aria-label="Tambah extra shot">+</button>
+          </div>
         </div>
       )}
     </div>
