@@ -61,7 +61,7 @@ export function CartView({
   events,
   eventLoadError,
 }: Props) {
-  const { lines, ready, setQuantity, remove, clear, setExtraShotQty } = useCart();
+  const { lines, ready, setQuantity, remove, clear, changeExtraShotQty } = useCart();
   const byId = useMemo(
     () => new Map(products.map((product) => [product.id, product])),
     [products],
@@ -393,9 +393,9 @@ export function CartView({
                           <small>+Rp5.000 per shot / cup</small>
                         </div>
                         <div className="extra-shot-stepper" role="group" aria-label="Jumlah extra shot">
-                          <button type="button" disabled={(line.extra_shot_qty ?? 0) <= 0} onClick={() => setExtraShotQty(line.product_id, (line.extra_shot_qty ?? 0) - 1)} aria-label="Kurangi extra shot">−</button>
+                          <button type="button" disabled={(line.extra_shot_qty ?? 0) <= 0} onClick={() => changeExtraShotQty(line.product_id, -1)} aria-label="Kurangi extra shot">−</button>
                           <span>{line.extra_shot_qty ?? 0}</span>
-                          <button type="button" disabled={(line.extra_shot_qty ?? 0) >= 10} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setExtraShotQty(line.product_id, (line.extra_shot_qty ?? 0) + 1); }} aria-label="Tambah extra shot">+</button>
+                          <button type="button" disabled={(line.extra_shot_qty ?? 0) >= 10} onClick={(event) => { event.preventDefault(); event.stopPropagation(); changeExtraShotQty(line.product_id, 1); }} aria-label="Tambah extra shot">+</button>
                         </div>
                       </div>
                     )}

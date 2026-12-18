@@ -15,7 +15,7 @@ type Props = {
 };
 
 export function ProductCard({ product, tag, index = 0 }: Props) {
-  const { quantityOf, add, setQuantity, extraShotQtyOf, setExtraShotQty } = useCart();
+  const { quantityOf, add, setQuantity, extraShotQtyOf, changeExtraShotQty } = useCart();
   const qty = quantityOf(product.id);
   const shotQty = extraShotQtyOf(product.id);
   const isBundle = product.name.toLowerCase().startsWith("paket ");
@@ -85,9 +85,9 @@ export function ProductCard({ product, tag, index = 0 }: Props) {
               <small>+Rp5.000 per shot</small>
             </div>
             <div className="extra-shot-stepper" role="group" aria-label="Jumlah extra shot per cup">
-              <button type="button" disabled={shotQty <= 0} onClick={() => setExtraShotQty(product.id, shotQty - 1)} aria-label="Kurangi extra shot">−</button>
+              <button type="button" disabled={shotQty <= 0} onClick={() => changeExtraShotQty(product.id, -1)} aria-label="Kurangi extra shot">−</button>
               <span>{shotQty}</span>
-              <button type="button" disabled={shotQty >= 10} onClick={() => setExtraShotQty(product.id, shotQty + 1)} aria-label="Tambah extra shot">+</button>
+              <button type="button" disabled={shotQty >= 10} onClick={() => changeExtraShotQty(product.id, 1)} aria-label="Tambah extra shot">+</button>
             </div>
           </div>
         )}

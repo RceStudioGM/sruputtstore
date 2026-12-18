@@ -23,7 +23,7 @@ type CartContextValue = {
   add: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
   extraShotQtyOf: (productId: string) => number;
-  setExtraShotQty: (productId: string, quantity: number) => void;
+  changeExtraShotQty: (productId: string, delta: number) => void;
   remove: (productId: string) => void;
   clear: () => void;
 };
@@ -104,19 +104,27 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const setExtraShotQty = useCallback((productId: string, quantity: number) => {
-    const next = Math.max(0, Math.min(10, Math.floor(quantity)));
-    setLines((prev) => {
-      const exists = prev.some((line) => line.product_id === productId);
-      if (!exists) {
-        return next > 0
-          ? [...prev, { product_id: productId, quantity: 1, extra_shot_qty: next }]
-          : prev;
+  const changeExtraShotQty = useCallback((productId: string, delta: number) => {
+    setLines((current) => {
+      const existing = current.find((line) => line.product_id === productId);
+
+      if (!existing) {
+        return delta > 0
+          ? [...current, {
+              product_id: productId,
+              quantity: 1,
+              extra_shot_qty: Math.min(10, Math.floor(delta)),
+            }]
+          : current;
       }
-      return prev.map((line) =>
+
+      const currentQty = existing.extra_shot_qty ?? 0;
+      const nextQty = Math.max(0, Math.min(10, currentQty + Math.floor(delta)));
+
+      return current.map((line) =>
         line.product_id === productId
-          ? { ...line, extra_shot_qty: next }
-          : line,
+          ? { ...line, extra_shot_qty: nextQty }
+          : line
       );
     });
   }, []);
@@ -135,11 +143,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       extraShotQtyOf,
       add: (id) => setQuantity(id, quantityOf(id) + 1),
       setQuantity,
-      setExtraShotQty,
+      changeExtraShotQty,
       remove: (id) => setQuantity(id, 0),
       clear: () => setLines([]),
     };
-  }, [lines, ready, setQuantity, setExtraShotQty]);
+  }, [lines, ready, setQuantity, changeExtraShotQty]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
