@@ -1245,3 +1245,17 @@ em{font-family:'Playfair Display',serif;font-weight:600}
   .extra-shot-control { padding: 9px; }
   .extra-shot-cart { max-width: 100%; }
 }
+
+
+/* FIX EXTRA SHOT CART CLICK */
+.extra-shot-cart,
+.extra-shot-cart .extra-shot-stepper,
+.extra-shot-cart .extra-shot-stepper button {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+}
+.extra-shot-cart .extra-shot-stepper button {
+  cursor: pointer;
+  touch-action: manipulation;
+}

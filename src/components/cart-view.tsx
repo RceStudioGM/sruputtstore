@@ -395,7 +395,7 @@ export function CartView({
                         <div className="extra-shot-stepper" role="group" aria-label="Jumlah extra shot">
                           <button type="button" disabled={(line.extra_shot_qty ?? 0) <= 0} onClick={() => setExtraShotQty(line.product_id, (line.extra_shot_qty ?? 0) - 1)} aria-label="Kurangi extra shot">−</button>
                           <span>{line.extra_shot_qty ?? 0}</span>
-                          <button type="button" disabled={(line.extra_shot_qty ?? 0) >= 10} onClick={() => setExtraShotQty(line.product_id, (line.extra_shot_qty ?? 0) + 1)} aria-label="Tambah extra shot">+</button>
+                          <button type="button" disabled={(line.extra_shot_qty ?? 0) >= 10} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setExtraShotQty(line.product_id, (line.extra_shot_qty ?? 0) + 1); }} aria-label="Tambah extra shot">+</button>
                         </div>
                       </div>
                     )}
