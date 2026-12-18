@@ -49,7 +49,7 @@ export default function ProductDetailActions({
         </div>
       )}
 
-      {product.extra_shot_enabled && !product.name.toLowerCase().startsWith("paket ") && (
+      {qty > 0 && product.extra_shot_enabled && !product.name.toLowerCase().startsWith("paket ") && (
         <div className="extra-shot-control extra-shot-detail">
           <div>
             <strong>Tambah Extra Shot</strong>

@@ -105,26 +105,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const changeExtraShotQty = useCallback((productId: string, delta: number) => {
+    if (!Number.isFinite(delta) || delta === 0) return;
+
     setLines((current) => {
-      const existing = current.find((line) => line.product_id === productId);
+      const index = current.findIndex((line) => line.product_id === productId);
+      if (index === -1) return current;
 
-      if (!existing) {
-        return delta > 0
-          ? [...current, {
-              product_id: productId,
-              quantity: 1,
-              extra_shot_qty: Math.min(10, Math.floor(delta)),
-            }]
-          : current;
-      }
+      const existing = current[index];
+      const currentQty = Number(existing.extra_shot_qty ?? 0);
+      const nextQty = Math.max(0, Math.min(10, currentQty + Math.trunc(delta)));
 
-      const currentQty = existing.extra_shot_qty ?? 0;
-      const nextQty = Math.max(0, Math.min(10, currentQty + Math.floor(delta)));
+      if (nextQty === currentQty) return current;
 
-      return current.map((line) =>
-        line.product_id === productId
-          ? { ...line, extra_shot_qty: nextQty }
-          : line
+      return current.map((line, i) =>
+        i === index ? { ...line, extra_shot_qty: nextQty } : line
       );
     });
   }, []);

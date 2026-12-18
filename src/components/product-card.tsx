@@ -78,7 +78,7 @@ export function ProductCard({ product, tag, index = 0 }: Props) {
             </div>
           )}
         </div>
-        {product.extra_shot_enabled && !isBundle && (
+        {qty > 0 && product.extra_shot_enabled && !isBundle && (
           <div className="extra-shot-control">
             <div>
               <strong>Extra Shot</strong>
